@@ -465,7 +465,7 @@
     }
   }
 
-  /* ==================== الكاسيت ==================== */
+  /* ==================== الكاسيت (يشبه الصورة) ==================== */
   .cassette-bar {
     max-width: 360px;
     margin: 0 auto 26px;
@@ -561,7 +561,7 @@
     overflow: hidden;
   }
 
-  /* الملاحظات العشوائية المائلة مع الحفاظ على الترتيب 1 ثم 2 ثم 3 */
+  /* إطار الملاحظات العشوائية المائلة مع الحفاظ على الترتيب 1 ثم 2 ثم 3 */
   .scattered-note-card {
     background: var(--theme-surface);
     border: 1.5px solid var(--theme-border);
@@ -660,7 +660,6 @@
     padding: 10px 10px 14px;
     text-align: center;
     box-shadow: inset 0 0 10px rgba(158, 107, 19, 0.22);
-    position: relative;
   }
 
   .gold-inner-card img {
@@ -672,17 +671,19 @@
     border: 1px solid rgba(158, 107, 19, 0.35);
   }
 
-  .gold-inner-card img.zoomable {
-    cursor: zoom-in;
-  }
-
   .recipient-photo-note {
     font-size: 14.5px;
     color: var(--ink-soft);
     font-weight: 500;
   }
 
-  /* تكبير الصور عند المستلم */
+  /* ==================== تكبير الصور عند المستلم ==================== */
+  .gold-inner-card { position: relative; }
+
+  .gold-inner-card img.zoomable {
+    cursor: zoom-in;
+  }
+
   .zoom-badge {
     position: absolute;
     top: 16px;
@@ -760,7 +761,7 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
 
-  /* ظرف الرسالة الكبيرة في الأسفل: عند الضغط يختفي الظرف وتبقى الرسالة */
+  /* ظرف الرسالة الكبيرة في الأسفل: "اضغط هنا" -> يختفي الظرف وتبقى الرسالة */
   .bottom-letter-zone {
     display: flex;
     width: 100%;
@@ -824,7 +825,7 @@
     transform: rotateX(180deg);
   }
 
-  /* عند الفتح: يختفي الظرف بالكامل */
+  /* عند الضغط: يختفي الظرف بالكامل وتبقى الرسالة وحدها */
   .big-letter-envelope.opened {
     display: none;
   }
@@ -972,19 +973,19 @@
         </div>
       </div>
 
-      <!-- 3. الملاحظات -->
+      <!-- 3. الملاحظات الأولى / الثانية / الثالثة + تحكم المرسل بالمكان والميل -->
       <div class="box-item">
         <label class="box-label">3. الملاحظات (1 ثم 2 ثم 3) — حدّد موضع كل ملاحظة وميلها</label>
         <div class="notes-3-stack" id="s-notes-stack"></div>
       </div>
 
-      <!-- 4. الصور -->
+      <!-- 4. الصور وملاحظة أسفل كل صورة -->
       <div class="box-item">
         <label class="box-label">4. الصور (5 صور بإطار ذهبي منقش + ملاحظة أسفل كل صورة)</label>
         <div class="photos-grid" id="s-photos-grid"></div>
       </div>
 
-      <!-- 5. الرسالة -->
+      <!-- 5. الرسالة + تحيات المرسل -->
       <div class="box-item">
         <label class="box-label">5. الرسالة وتحيات المرسل</label>
         <textarea id="s-msg" placeholder="اكتب الرسالة هنا (بالعربية أو الإنجليزية أو الفرنسية)..."></textarea>
@@ -999,7 +1000,7 @@
         </div>
       </div>
 
-      <!-- 6. الأغنية -->
+      <!-- 6. رابط الأغنية وعنوانها -->
       <div class="box-item">
         <label class="box-label">6. الأغنية (عنوانها ورابطها)</label>
         <div class="row-2">
@@ -1044,7 +1045,7 @@
     </div>
   </section>
 
-  <!-- طبقة الزهور والفراشات -->
+  <!-- طبقة الزهور والفراشات المتنوعة -->
   <canvas id="floral-curtain"></canvas>
 
   <!-- مشغل الصوت المخفي -->
@@ -1052,7 +1053,7 @@
 
   <!-- ==================== 4. محتوى المستقبل ==================== -->
   <main id="recipient-view">
-    <!-- شريط الكاسيت -->
+    <!-- شريط الكاسيت في الأعلى (عنوان الأغنية + انطلاق / توقف فقط) -->
     <section class="cassette-bar">
       <div class="cassette-wrap">
         <svg class="cassette-svg" viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1063,15 +1064,19 @@
               <stop offset="1" stop-color="#2f2b28"/>
             </linearGradient>
           </defs>
+          <!-- جسم الكاسيت -->
           <rect x="0" y="0" width="320" height="210" rx="11" fill="url(#body-grad)"/>
+          <!-- الملصق -->
           <g clip-path="url(#label-clip)">
             <rect x="14" y="14" width="292" height="118" fill="#fbecd5"/>
             <rect x="14" y="78" width="292" height="54" fill="#f2a33c"/>
             <polygon points="196,14 232,14 150,132 114,132" fill="#ffffff" opacity="0.07"/>
           </g>
           <rect x="14" y="14" width="292" height="118" rx="7" fill="none" stroke="#2f2b28" stroke-width="1.5"/>
+          <!-- خطا الكتابة على الملصق -->
           <line x1="48" y1="24" x2="272" y2="24" stroke="#3b3633" stroke-width="1.3"/>
           <line x1="48" y1="52" x2="272" y2="52" stroke="#3b3633" stroke-width="1.3"/>
+          <!-- نافذة البكرات -->
           <rect x="68" y="62" width="184" height="50" rx="25" fill="#3b3633"/>
           <rect x="126" y="70" width="68" height="34" rx="3" fill="#2a2523"/>
           <rect x="128" y="72" width="22" height="30" fill="#5b2c24"/>
@@ -1089,11 +1094,13 @@
           <rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(0)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(60)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(120)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(180)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(240)"/><rect x="-1.6" y="-10.6" width="3.2" height="4.6" rx="0.8" fill="#3b3633" transform="rotate(300)"/>
           <circle r="4.6" fill="#3b3633"/>
         </g></g>
+          <!-- الجزء السفلي -->
           <path d="M44 150 H276 L296 208 H24 Z" fill="#26221f" stroke="#4d4743" stroke-width="1.5"/>
           <circle cx="58" cy="186" r="5" fill="#f3efe9"/>
           <circle cx="90" cy="186" r="5" fill="#f3efe9"/>
           <circle cx="230" cy="186" r="5" fill="#f3efe9"/>
           <circle cx="262" cy="186" r="5" fill="#f3efe9"/>
+          <!-- البراغي في الزوايا -->
           <g fill="#97918b" stroke="#2f2b28" stroke-width="0.8">
             <circle cx="9" cy="9" r="5"/><circle cx="311" cy="9" r="5"/>
             <circle cx="9" cy="201" r="5"/><circle cx="311" cy="201" r="5"/>
@@ -1108,10 +1115,11 @@
       </div>
     </section>
 
-    <!-- الصور والملاحظات -->
+
+    <!-- الصور بإطار ذهبي منقش وتوزيع عشوائي متفرق -->
     <section class="recipient-photos" id="recipient-photos"></section>
 
-    <!-- ظرف الرسالة الكبيرة في الأسفل -->
+    <!-- ظرف الرسالة الكبيرة في الأسفل: "اضغط هنا" -> يختفي الظرف وتبقى الرسالة -->
     <div class="bottom-letter-zone">
       <div class="big-letter-envelope" id="big-letter-envelope" onclick="openBigLetterEnvelope()">
         <div class="big-env-flap"></div>
@@ -1136,14 +1144,14 @@
   </div>
 
 <!-- qrcode-generator (MIT) © Kazuhiko Arase -->
+<!-- ==== ضع هنا مكتبة qrcode-generator كما هي في ملفك الأصلي دون تغيير ==== -->
 <script>
-  /* ضع هنا كود مكتبة qrcode-generator كما هو في ملفك الأصلي (السطر الذي يبدأ بـ var qrcode=function(){...}
-     وسطر qrcode.stringToBytesFuncs["UTF-8"]...). إن تركته فارغاً يعمل الكود بالنمط الزخرفي للـ QR. */
+  /* ضع هنا سطر: var qrcode=function(){...}; وسطر qrcode.stringToBytesFuncs["UTF-8"]... والدالة الأخيرة كما في ملفك الأصلي */
 </script>
 <script>
   const DRAFT_STORAGE = "gift_custom_studio_v8";
 
-  // مسار صورة الفراشة المفرغة في مجلد assets بجانب index.html
+  // مسار صورة الفراشة المفرغة التي ستضعها في مجلد assets بجانب index.html
   const BUTTERFLY_SPRITE_SRC = "assets/butterfly1.png";
   const loadedButterflies = [];
 
@@ -1237,7 +1245,7 @@
           <select id="s-note-tilt-${i}">
             <option value="tilt-right" ${cfg.tilt === "tilt-right" ? "selected" : ""}>مائل لليمين</option>
             <option value="tilt-left" ${cfg.tilt === "tilt-left" ? "selected" : ""}>مائل لليسار</option>
-            <option value="random" ${cfg.tilt === "random" ? "selected" : ""}>ميل عشوائي</option>
+            <option value="random" ${cfg.tilt === "tilt-left" ? "selected" : ""}>ميل عشوائي</option>
           </select>
         </div>
       `;
@@ -1545,7 +1553,7 @@
     if (e.key === "Enter") verifyPassword();
   });
 
-  // ===== زهور تُرسم مرة واحدة في Canvas مخفي ثم تُستخدم كصورة =====
+  // ===== زهور واقعية: تُرسم مرة واحدة في Canvas مخفي ثم تُستخدم كصورة =====
   const flowerSpriteCache = new Map();
 
   function shade(hex, p) {
@@ -1582,6 +1590,7 @@
     c.lineWidth = 0.8;
     c.strokeStyle = shade(color, -0.3);
     c.stroke();
+    // عروق البتلة
     c.lineWidth = 0.7;
     for (let k = -2; k <= 2; k++) {
       c.beginPath();
@@ -1619,11 +1628,13 @@
     const c = cv.getContext("2d");
     c.translate(S / 2, S / 2);
 
+    // الأوراق
     for (const side of [-1, 1]) {
       drawLeaf(c, 112, 30, pal.leaf, Math.PI + side * 0.75);
     }
 
     if (type === 0) {
+      // زهرة مفتوحة: 3 طبقات من البتلات
       const layers = [
         { n: 8, len: 100, w: 36, off: 0, sh: 0 },
         { n: 8, len: 78, w: 32, off: Math.PI / 8, sh: -0.08 },
@@ -1634,6 +1645,7 @@
           drawPetal(c, L.len, L.w, shade(pal.petal, L.sh), L.off + (i * Math.PI * 2) / L.n);
         }
       }
+      // لب الزهرة والأسدية
       const cg = c.createRadialGradient(0, -2, 2, 0, 0, 20);
       cg.addColorStop(0, shade(pal.center, 0.3));
       cg.addColorStop(0.6, pal.center);
@@ -1651,6 +1663,7 @@
         c.fill();
       }
     } else {
+      // وردة: حلقات متراكبة من الخارج للداخل
       const rings = [
         { n: 5, len: 98, w: 48, off: 0, sh: 0.1 },
         { n: 5, len: 82, w: 44, off: 0.6, sh: 0.03 },
@@ -1663,6 +1676,7 @@
           drawPetal(c, R.len, R.w, shade(pal.petal, R.sh), R.off + (i * Math.PI * 2) / R.n);
         }
       }
+      // قلب الوردة الملتف
       c.strokeStyle = shade(pal.petal, -0.5);
       c.lineWidth = 1.3;
       for (let k = 1; k <= 3; k++) {
@@ -1674,9 +1688,9 @@
     return cv;
   }
 
-  // ===== صور زهور حقيقية (PNG بخلفية شفافة) =====
-  // ضع مكان السطر التالي مصفوفة FLOWER_PHOTO_SRCS كما هي في ملفك الأصلي (روابط data:image/png;base64).
-  // إن تركتها فارغة تُرسم الزهور بالكانفاس تلقائياً.
+  // ===== صور زهور حقيقية (PNG بخلفية شفافة) من مجلد assets =====
+  // ==== ضع هنا مصفوفة FLOWER_PHOTO_SRCS كما هي في ملفك الأصلي (روابط data:image/png;base64 لكل صورة) ====
+  // إن تركتها فارغة سيتم رسم الزهور بالكانفاس تلقائياً.
   const FLOWER_PHOTO_SRCS = [];
   const loadedFlowerPhotos = [];
 
@@ -1695,6 +1709,7 @@
     let idx = FLOWER_PALETTE.indexOf(paletteObj);
     if (idx < 0) idx = 0;
 
+    // إن وُجدت صور حقيقية نستخدمها، وإلا نرجع للزهور المرسومة
     if (loadedFlowerPhotos.length > 0) {
       const photo = loadedFlowerPhotos[idx % loadedFlowerPhotos.length];
       const target = radius * 2.8;
@@ -1990,7 +2005,7 @@
     const photosBox = document.getElementById("recipient-photos");
     photosBox.innerHTML = "";
 
-    // بطاقات الملاحظات
+    // بطاقات الملاحظات (كل ملاحظة مستقلة وليست في إطار واحد)
     const noteEls = [];
     (model.noteConfigs || []).forEach((cfg, idx) => {
       if (!cfg || !cfg.text) return;
@@ -2024,7 +2039,8 @@
       photoEls.push(wrap);
     });
 
-    // توزيع الملاحظات بين الصور مع بقاء الترتيب 1 ثم 2 ثم 3
+    // توزيع الملاحظات بين الصور مع بقاء الترتيب 1 ثم 2 ثم 3:
+    // الأولى قبل الصور، الثانية في المنتصف، الثالثة بعد الصور
     const N = photoEls.length;
     const slots = [0, Math.ceil(N / 2), N];
     const sequence = [];
@@ -2039,9 +2055,7 @@
     while (nextNote < noteEls.length) sequence.push(noteEls[nextNote++]);
     sequence.forEach((el) => photosBox.appendChild(el));
 
-    // إعادة الظرف للظهور وإخفاء الرسالة عند كل فتح جديد
     bigLetterOpened = false;
-    document.getElementById("big-letter-envelope").style.display = "";
     document.getElementById("big-letter-envelope").classList.remove("opened");
     document.getElementById("revealed-letter-card").classList.remove("opened");
 
@@ -2076,12 +2090,11 @@
     if (e.key === "Escape") closeLightbox();
   });
 
-  // عند الضغط على "اضغط هنا": يختفي الظرف فوراً وتظهر الرسالة وحدها
+  // عند الضغط على "اضغط هنا": يختفي الظرف وتظهر الرسالة وحدها
   function openBigLetterEnvelope() {
     const env = document.getElementById("big-letter-envelope");
     const card = document.getElementById("revealed-letter-card");
-
-    env.style.display = "none";
+    env.classList.add("opened");
     card.classList.add("opened");
     bigLetterOpened = true;
 
